@@ -1,0 +1,80 @@
+{% extends 'navbar.html' %}
+
+{% block content %}
+ <body class="bg-light">
+    <div class="container mt-5 pt-5 d-flex align-items-center justify-content-center">
+  <div class="row w-100">
+     {% for message in messages %}
+            <p class=" text-center alert alert-success" style="font-size: 10px;">{{message}}</p>
+      {% endfor %}
+    <div class="col-md-6 col-lg-4 mx-auto">
+      
+      <div class="card shadow login-card p-4">
+        <div class="text-center mb-0">
+          <h3 class="fw-bold">Student Signup</h3>
+          <p class="text-muted">Welcome back!</p>
+        </div>
+
+        <form action="{% url 'add_student' %}" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="mb-0">
+            <label class="form-label">First name</label>
+            <input type="text" name="fname" class="form-control" placeholder="Enter First name" required>
+          </div>
+          <div class="mb-0">
+            <label class="form-label">Last name</label>
+            <input type="text" name="lname" class="form-control" placeholder="Enter Last name" required>
+          </div>
+          <div class="mb-0">
+            <label class="form-label">User name</label>
+            <input type="text" name="username" class="form-control" placeholder="Enter User name" required>
+          </div>
+          <!-- Email -->
+          <div class="mb-0">
+            <label class="form-label">Email address</label>
+            <input type="email" name="email" class="form-control" placeholder="Enter Email" required>
+          </div>
+    
+          <div class="mb-0">
+            <label class="form-label">Age</label>
+            <input type="number" name="age" class="form-control" placeholder="Enter age" required>
+          </div>
+          <div class="mb-0">
+            <input type="hidden" name="text" value="3" class="form-control">
+          </div>
+          <div class="mb-0">
+            <label class="form-label">Phone Number</label>
+            <input type="number" name="snumber" class="form-control" placeholder="Enter phone number" required>
+          </div>
+          <div class="mb-0">
+            <label class="form-label">Select Course</label>
+              <select name="sel" class="form-control">
+                  <option selected="Select Course" disabled>Select Course</option>
+                   <option value="Java">Java</option>
+                   <option value="Java Script">Java Script</option>
+                   <option value="Python">Python</option>
+                   <option value="React">React</option>
+                   <option value="C++">C++</option>
+              </select>
+          </div>
+          <div class="mb-0">
+            <label class="form-label">Upload your photo</label>
+             <input type="file" name="file" class="form-control"  accept="image/*">
+            </div>
+          <div class="d-grid">
+            <button type="submit" class="btn w-100 btn-primary mt-2">Signup</button>
+          </div>
+        </form>
+        <div class="text-center mt-0">
+          <small>Already have an account? <a href="{% url 'loginpage' %}">Login</a></small>
+            <!-- {% for message in messages %}
+              <p class="text-danger">{{message}}</p>
+            {% endfor %} -->
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</body>
+{% endblock %}

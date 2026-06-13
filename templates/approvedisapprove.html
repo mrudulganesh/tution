@@ -1,0 +1,56 @@
+{% extends 'sidenavbar.html' %}
+
+{% block sidenavbar_content %}
+<body>
+   <div class="container">
+      {% if messages %}
+    {% for message in messages %}
+        <div class=" w-50 alert alert-success  alert-dismissible fade show" role="alert">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+       <h2 class="text-center pb-2"><u>Approve <span class="text-primary">and</span> Disapprove</u></h2>
+            <table class="table table-hover">
+            <thead>
+               <tr class="bg-primary text-white">
+               <!-- <th scope="col">No</th> -->
+               <th scope="col">User Type</th>
+               <th scope="col">Name</th>
+               <th scope="col">Email</th>
+              <th scope="col">Action</th>
+            </tr>
+      </thead>
+      <tbody>
+         {% for u in users %}
+         <tr>
+           <td>
+             {% if u.user_type == "2" %} Teacher
+             {% elif u.user_type == "3" %} Student
+             {% else %} Unknown {% endif %}
+           </td>
+           <td>{{u.first_name}} {{u.last_name}}</td>
+           <td>{{u.email}}</td>
+           <td>
+            {% if u.status == 0 %}
+             <a class="btn btn-success" href="{% url 'approve' u.id %}">Approve</a>
+             <a class="btn btn-danger" href="{% url 'disapprove' u.id %}">Disapprove</a>
+            {% elif u.status == 1 %}
+              <a class="btn btn-success" tabindex="-1" aria-disabled="true" disabled href="">Approved</a>
+            {% endif %}
+           </td>
+         </tr>
+         {% endfor %}
+      </tbody>
+      </table>
+      </div>
+      <script>
+setTimeout(function () {
+    let alerts = document.querySelectorAll('.alert');
+    alerts.forEach(function (alert) {
+        alert.remove();
+    });
+}, 3000);
+</script>
+    </body>
+{% endblock %}
